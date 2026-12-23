@@ -46,7 +46,7 @@ const rounds = [
     hint: "Think a little harder.",
     gift: "LEGO Bonsai Tree",
     why: "Evidence of extensive and highly targeted stalking of your Notes app.",
-    messages: ["Consulting the Christmas committee."],
+    messages: ["Let's see how rare you really got Alex..."],
     pace: 1.05
   },
   {
@@ -67,7 +67,7 @@ const rounds = [
     seconds: 60,
     hint: "Make this one count.",
     gift: "You.",
-    why: "", // the last round deliberately has no justification
+    why: "", // no justification
     messages: ["Finalising classification."],
     pace: 1.15
   }
@@ -123,9 +123,7 @@ function setAccent(index) {
   document.documentElement.style.setProperty("--level", index + 1);
 }
 
-// Progress is kept while the tab is open, so a phone reloading
-// the page mid-unwrapping does not send him back to the start.
-// Closing the tab clears it.
+
 function saveProgress() {
   try {
     sessionStorage.setItem(SAVE_KEY, JSON.stringify({ currentRoundIndex, answers }));
