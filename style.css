@@ -1,0 +1,180 @@
+:root {
+  --bg: #191A18;
+  --bg-2: #222420;
+  --text: #E3DCC8;
+  --muted: #A09D91;
+  --border: #383B35;
+  --warning: #D0857A;
+  --gold: #E5C77B;
+  --accent: #E3DCC8; /* changed by script.js for each round */
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  line-height: 1.55;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 1s;
+}
+
+body.final { background: #0F100E; }
+
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2.5rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  animation: enter 0.6s ease both;
+}
+
+.label {
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1, h2, .big { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: clamp(2.6rem, 15vw, 4.5rem); letter-spacing: 0.14em; margin: 1rem 0 0.25rem; padding-left: 0.14em; }
+h2 { font-size: clamp(1.45rem, 6.5vw, 1.9rem); line-height: 1.3; }
+h1:focus, h2:focus { outline: none; }
+
+/* The rarity name */
+.rarity {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 10vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--accent);
+  text-shadow: 0 0 calc(10px + var(--level, 1) * 5px) color-mix(in srgb, var(--accent) 55%, transparent);
+  margin: 0.5rem 0;
+  letter-spacing: 0.01em;
+  padding-left: 0;
+}
+
+.subtitle { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--muted); }
+.muted { color: var(--muted); }
+.spaced { margin-top: 2rem; }
+
+.dots { display: flex; justify-content: center; gap: 0.8rem; margin: 2rem 0; }
+.dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 10px var(--dot); }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--text);
+  letter-spacing: 0.06em;
+  transition: background-color 0.2s, opacity 0.2s, transform 0.1s;
+}
+button:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+button:active:not(:disabled) { transform: scale(0.98); }
+button:disabled { opacity: 0.35; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.mute {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-color: var(--border);
+}
+body.final .mute { display: none; }
+
+/* Question screen */
+.segments { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 0.8rem 0 1.8rem; list-style: none; }
+.segments li { height: 4px; border-radius: 2px; background: var(--border); }
+.segments li.done { background: var(--dot); }
+.segments li.current { box-shadow: inset 0 0 0 1px var(--muted); }
+
+.timer { font-size: 1.6rem; font-variant-numeric: tabular-nums; transition: color 0.3s; }
+.timer-track { height: 2px; background: var(--border); margin-top: 0.4rem; }
+.timer-bar { height: 100%; background: var(--accent); transform-origin: left; transition: transform 0.25s linear, background-color 0.3s; }
+.low .timer { color: var(--warning); }
+.low .timer-bar { background: var(--warning); }
+.extension { min-height: 2.8rem; margin-top: 0.5rem; font-size: 0.85rem; font-style: italic; color: var(--muted); }
+
+.card { background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 1.6rem 1.25rem; margin: 1.5rem 0; }
+
+form { display: flex; flex-direction: column; gap: 0.8rem; text-align: left; }
+input {
+  font: inherit;
+  font-size: 1.05rem; /* 16px or more stops iPhones zooming in */
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.hint { font-size: 0.85rem; font-style: italic; color: var(--muted); text-align: center; }
+
+/* Answers can be very long, so let them wrap anywhere */
+.answer { font-family: var(--serif); font-size: 1.35rem; overflow-wrap: anywhere; margin-top: 0.3rem; }
+
+/* Assessment */
+.log { list-style: none; margin: 2rem 0; min-height: 11rem; }
+.log li { margin: 0.7rem 0; animation: enter 0.5s ease both; }
+.log li:last-child { color: var(--text); }
+.log li { color: var(--muted); }
+.log li.awarded { color: var(--accent); font-family: var(--serif); font-size: 1.3rem; }
+.load-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.load-bar { height: 100%; background: var(--accent); transform-origin: left; animation: fill linear both; }
+
+/* Result */
+hr { border: 0; height: 1px; background: var(--border); margin: 2rem auto; width: 100%; }
+.gift { animation: enter 0.8s ease 0.7s both; }
+.gift h2 { font-size: clamp(1.8rem, 8vw, 2.4rem); margin: 0.6rem 0; }
+.why { font-family: var(--serif); font-style: italic; color: var(--muted); }
+.unlocked { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 1.8rem 0; color: var(--accent); animation: unlock 0.7s ease 1.4s both; }
+.unlocked svg { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* Particles */
+#particles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#particles span { position: absolute; top: -10px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0; animation: fall linear forwards; }
+
+/* Final screen */
+.finale hr { width: 4rem; background: color-mix(in srgb, var(--gold) 45%, transparent); margin: 2.5rem auto; }
+.finale .rarity { --level: 7; }
+.you { font-size: clamp(4rem, 24vw, 7rem); line-height: 1.1; margin-top: 1.5rem; }
+.step { animation: fade 1.8s ease both; animation-delay: var(--delay); }
+
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes unlock { 0% { opacity: 0; transform: scale(0.85); } 70% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: none; } }
+@keyframes fall { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 0.8; } 100% { opacity: 0; transform: translate(var(--drift), 80vh); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen, .log li, .gift, .unlocked { animation: none; }
+  .load-bar { animation: none; }
+  .timer-bar, button { transition: none; }
+  #particles { display: none; }
+  /* The slow fades on the final screen stay: nothing moves */
+}
